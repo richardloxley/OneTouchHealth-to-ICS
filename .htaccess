@@ -1,0 +1,5 @@
+RewriteEngine on
+
+# private areas
+RedirectMatch 404 /\.git
+RedirectMatch 404 /private/
