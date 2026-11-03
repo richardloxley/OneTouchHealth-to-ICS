@@ -29,6 +29,11 @@ function onetouch_getEvents()
 	$cookieFile = tempnam(sys_get_temp_dir(), 'cookies_');
 	$ch = curl_init();
 
+	// debugging
+	// $fp = fopen('/tmp/curl_debug', 'w');
+	// curl_setopt($ch, CURLOPT_VERBOSE, 1);
+	// curl_setopt($ch, CURLOPT_STDERR, $fp);
+
 	curl_setopt_array($ch,
 	[
 		CURLOPT_RETURNTRANSFER => true,
@@ -71,7 +76,7 @@ function onetouch_getEvents()
 		CURLOPT_URL => $POST_LOGIN_URL,
 		CURLOPT_POST => true,
 		CURLOPT_POSTFIELDS => http_build_query($postData),
-		CURLOPT_HTTPHEADER => ["X-Csrf-Token" => $csrfToken],
+		CURLOPT_HTTPHEADER => ["X-Csrf-Token: $csrfToken"],
 	]);
 
 	$response = curl_exec($ch);
